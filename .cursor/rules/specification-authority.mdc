@@ -1,0 +1,20 @@
+---
+description: specification.md is the single source of truth for all Spritz behavior
+alwaysApply: true
+---
+
+# specification.md Is Sacrosanct
+
+`specification.md` is the authoritative contract for the Spritz project. Every algorithmic detail, data structure, rendering rule, and platform behavior defined there is **binding**.
+
+## Rules
+
+1. **Always adhere** — never write code that violates `specification.md`. When in doubt, re-read the relevant section before proceeding.
+2. **Spec is always current** — treat the spec as the live truth. Do not assume it is outdated or override it with inferred behavior.
+3. **Spec must be updated atomically with implementation changes** — any change to behavior, layout, configuration, algorithms, or user-facing contracts MUST be reflected in `specification.md` in the same response as the code change. There is no significance threshold. A one-line rendering tweak requires a spec update just as a new feature does. A response that changes code without updating the spec is incomplete and non-compliant, regardless of whether the user notices.
+4. **On conflict, stop** — if a requested change, dependency, or implementation path conflicts with the spec:
+   - Pause immediately. Do not silently diverge.
+   - Inform the user of the exact conflict (quote the spec section).
+   - Propose **two alternative remedies** that resolve the conflict.
+   - Wait for the user to choose.
+   - Update `specification.md` to reflect the chosen resolution before writing any code.
